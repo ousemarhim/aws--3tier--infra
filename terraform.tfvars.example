@@ -1,0 +1,5 @@
+# Copier en terraform.tfvars puis adapter
+region             = "us-east-1"
+ami_id             = "ami-xxxxxxxxxxxxxxxxx"  # Amazon Linux 2023 x86_64 de us-east-1
+db_password        = "ChangeMe12345"
+single_nat_gateway = true
