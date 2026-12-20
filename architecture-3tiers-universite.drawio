@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arch3t" name="Architecture 3-Tiers AWS">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Plateforme de gestion de cours universitaires - Architecture 3-Tiers AWS (Haute disponibilite)" style="text;html=1;fontSize=16;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="150" y="0" width="850" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="users" value="Etudiants (Internet)" style="shape=mxgraph.aws4.users;sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3D;strokeColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;" vertex="1" parent="1"><mxGeometry x="555" y="40" width="40" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="vpc" value="VPC 10.0.0.0/16 (Region eu-west-3 / eu-central-1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#248814;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontColor=#248814;" vertex="1" parent="1"><mxGeometry x="30" y="170" width="1090" height="650" as="geometry"/></mxCell>
+
+        <mxCell id="igw" value="Internet Gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;align=left;labelPosition=right;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_gateway;" vertex="1" parent="1"><mxGeometry x="555" y="140" width="40" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="aza" value="Availability Zone A" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontColor=#147EBA;" vertex="1" parent="1"><mxGeometry x="50" y="200" width="510" height="600" as="geometry"/></mxCell>
+        <mxCell id="azb" value="Availability Zone B" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontColor=#147EBA;" vertex="1" parent="1"><mxGeometry x="590" y="200" width="510" height="600" as="geometry"/></mxCell>
+
+        <mxCell id="pubA" value="Subnet public A 10.0.1.0/24  (sg-alb : 80/443)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9F3E6;strokeColor=#7AA116;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="70" y="230" width="470" height="130" as="geometry"/></mxCell>
+        <mxCell id="pubB" value="Subnet public B 10.0.2.0/24  (sg-alb : 80/443)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9F3E6;strokeColor=#7AA116;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="610" y="230" width="470" height="130" as="geometry"/></mxCell>
+
+        <mxCell id="appA" value="Subnet prive APP A 10.0.11.0/24  (sg-app : 80 depuis sg-alb)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F2F8;strokeColor=#147EBA;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="70" y="390" width="470" height="140" as="geometry"/></mxCell>
+        <mxCell id="appB" value="Subnet prive APP B 10.0.12.0/24  (sg-app : 80 depuis sg-alb)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F2F8;strokeColor=#147EBA;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="610" y="390" width="470" height="140" as="geometry"/></mxCell>
+
+        <mxCell id="dataA" value="Subnet prive DATA A 10.0.21.0/24" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7E6E6;strokeColor=#C7131F;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="70" y="560" width="470" height="210" as="geometry"/></mxCell>
+        <mxCell id="dataB" value="Subnet prive DATA B 10.0.22.0/24" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7E6E6;strokeColor=#C7131F;verticalAlign=top;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="610" y="560" width="470" height="210" as="geometry"/></mxCell>
+
+        <mxCell id="asg" value="Auto Scaling Group (min 2 / desired 2 / max 4, Target Tracking CPU 50 %)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#ED7100;strokeWidth=2;dashed=1;verticalAlign=bottom;align=center;fontColor=#ED7100;fontStyle=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="190" y="410" width="770" height="115" as="geometry"/></mxCell>
+
+        <mxCell id="albA" value="ALB (noeud AZ-A)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_load_balancing;" vertex="1" parent="1"><mxGeometry x="140" y="260" width="50" height="50" as="geometry"/></mxCell>
+        <mxCell id="natA" value="NAT Gateway A" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" vertex="1" parent="1"><mxGeometry x="400" y="260" width="50" height="50" as="geometry"/></mxCell>
+        <mxCell id="albB" value="ALB (noeud AZ-B)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_load_balancing;" vertex="1" parent="1"><mxGeometry x="960" y="260" width="50" height="50" as="geometry"/></mxCell>
+        <mxCell id="natB" value="NAT Gateway B" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" vertex="1" parent="1"><mxGeometry x="680" y="260" width="50" height="50" as="geometry"/></mxCell>
+
+        <mxCell id="ec2A" value="EC2 t3.micro (Apache + PHP)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1"><mxGeometry x="300" y="420" width="45" height="45" as="geometry"/></mxCell>
+        <mxCell id="ec2B" value="EC2 t3.micro (Apache + PHP)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1"><mxGeometry x="800" y="420" width="45" height="45" as="geometry"/></mxCell>
+
+        <mxCell id="rdsP" value="RDS MySQL Primary (Multi-AZ)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="1"><mxGeometry x="110" y="600" width="50" height="50" as="geometry"/></mxCell>
+        <mxCell id="redP" value="ElastiCache Redis Primary" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticache;" vertex="1" parent="1"><mxGeometry x="270" y="600" width="50" height="50" as="geometry"/></mxCell>
+        <mxCell id="efsA" value="EFS Mount Target A" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_file_system;" vertex="1" parent="1"><mxGeometry x="430" y="600" width="50" height="50" as="geometry"/></mxCell>
+        <mxCell id="rdsS" value="RDS MySQL Standby" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="1"><mxGeometry x="650" y="600" width="50" height="50" as="geometry"/></mxCell>
+        <mxCell id="redR" value="ElastiCache Redis Replica" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticache;" vertex="1" parent="1"><mxGeometry x="810" y="600" width="50" height="50" as="geometry"/></mxCell>
+        <mxCell id="efsB" value="EFS Mount Target B" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_file_system;" vertex="1" parent="1"><mxGeometry x="970" y="600" width="50" height="50" as="geometry"/></mxCell>
+
+        <mxCell id="e1" value="HTTP/HTTPS" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="users" target="igw"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="igw" target="albA"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="igw" target="albB"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="80" style="endArrow=classic;html=1;" edge="1" parent="1" source="albA" target="ec2A"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="80" style="endArrow=classic;html=1;" edge="1" parent="1" source="albB" target="ec2B"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5b" value="80 (cross-zone)" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="albA" target="ec2B"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="MySQL 3306" style="endArrow=classic;html=1;" edge="1" parent="1" source="ec2A" target="rdsP"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="Redis 6379" style="endArrow=classic;html=1;" edge="1" parent="1" source="ec2A" target="redP"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="NFS 2049" style="endArrow=classic;html=1;" edge="1" parent="1" source="ec2A" target="efsA"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="MySQL 3306" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="ec2B" target="rdsP"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="Redis 6379" style="endArrow=classic;html=1;" edge="1" parent="1" source="ec2B" target="redR"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="NFS 2049" style="endArrow=classic;html=1;" edge="1" parent="1" source="ec2B" target="efsB"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" value="Replication synchrone" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#C7131F;strokeWidth=2;" edge="1" parent="1" source="rdsP" target="rdsS"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="135" y="745"/><mxPoint x="675" y="745"/></Array></mxGeometry></mxCell>
+        <mxCell id="e13" value="Replication" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#C7131F;" edge="1" parent="1" source="redP" target="redR"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="295" y="720"/><mxPoint x="835" y="720"/></Array></mxGeometry></mxCell>
+
+        <mxCell id="legend" value="&lt;b&gt;Securite :&lt;/b&gt; sg-alb (80/443 depuis 0.0.0.0/0) &amp;rarr; sg-app (80 depuis sg-alb) &amp;rarr; sg-rds (3306), sg-redis (6379), sg-efs (2049) depuis sg-app uniquement. Instances sans IP publique, acces admin via SSM, sortie Internet via NAT Gateway." style="text;html=1;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="50" y="830" width="1050" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
